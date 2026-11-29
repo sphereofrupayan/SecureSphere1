@@ -962,6 +962,10 @@
     const scrollDelta = y - lastY;
     lastY = y;
 
+    if (dockedCubeNav) {
+      dockedCubeNav.classList.toggle("is-docked", y > 360);
+    }
+
     // Smoothly interpolate scene accent RGB
     for (let k = 0; k < 3; k++) {
       accentCur[k] += (accentTarget[k] - accentCur[k]) * 0.06;

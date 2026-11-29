@@ -2573,10 +2573,17 @@ main,
 /* ── Hero 3D Split + Interactive 3D Rubik's Cube Centerpiece ─────────────── */
 .hero-3d-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-  gap: 36px;
+  grid-template-columns: minmax(0, 1.38fr) minmax(260px, 0.62fr);
+  gap: 32px;
   align-items: center;
   margin-bottom: 38px;
+}
+
+.hero-wordmark-col .hero-mega-word {
+  font-size: clamp(2.55rem, 6.1vw, 5.75rem);
+  white-space: nowrap;
+  word-break: normal;
+  line-height: 0.94;
 }
 
 .hero-wordmark-col .hero-title {
@@ -2712,23 +2719,32 @@ main,
 /* ── Scroll-Docked Bottom-Left 3D Mini Cube Navigator ────────────────────── */
 .docked-cube-nav {
   position: fixed;
-  left: 20px;
-  bottom: 20px;
+  left: 18px;
+  bottom: 18px;
   z-index: 110;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 14px 8px 10px;
+  gap: 10px;
+  padding: 7px 13px 7px 9px;
   border-radius: 999px;
-  background: rgba(9, 13, 22, 0.82);
-  border: 1px solid rgba(0, 229, 255, 0.26);
+  background: rgba(9, 13, 22, 0.84);
+  border: 1px solid rgba(0, 229, 255, 0.28);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.62);
-  transition: transform 0.3s var(--ease-site), border-color 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px) scale(0.86);
+  transition: opacity 0.35s var(--ease-site), transform 0.35s var(--ease-site), border-color 0.3s ease;
 }
 
-.docked-cube-nav:hover {
+.docked-cube-nav.is-docked {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.docked-cube-nav.is-docked:hover {
   transform: translateY(-3px) scale(1.03);
   border-color: rgba(0, 229, 255, 0.62);
 }
@@ -3007,8 +3023,8 @@ main,
 
 .cf-nav-btn {
   position: absolute;
-  top: 205px;
-  z-index: 15;
+  top: 112px;
+  z-index: 25;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -3110,17 +3126,20 @@ main,
     width: 36px;
     height: 36px;
     font-size: 20px;
-    top: 190px;
+    top: 96px;
   }
 
   .docked-cube-nav {
-    left: 12px;
+    left: auto;
+    right: 12px;
     bottom: 12px;
-    padding: 6px 11px 6px 8px;
-    gap: 8px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
   }
 
   .docked-cube-label {
-    font-size: 10px;
+    display: none;
   }
 }
