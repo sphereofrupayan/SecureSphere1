@@ -2075,12 +2075,12 @@ function resolveOrCreateUser(rawUsername, rawPassword, requirePasswordForNew = f
   const username = String(rawUsername || "").trim();
   const password = String(rawPassword || "");
 
-  if (!username || username.length < 2 || username.length > 30) {
-    return { error: "Please enter your name or username (2–30 characters).", status: 400 };
+  if (!username || username.length < 2 || username.length > 64) {
+    return { error: "Please enter your name, username, or email (2–64 characters).", status: 400 };
   }
-  if (!/^[a-zA-Z0-9_.\-\s]{2,30}$/.test(username)) {
+  if (!/^[a-zA-Z0-9_.\-@\s]{2,64}$/.test(username)) {
     return {
-      error: "Username can only use letters, numbers, spaces, _, ., or -",
+      error: "Username can only use letters, numbers, spaces, @, _, ., or -",
       status: 400
     };
   }
