@@ -667,17 +667,20 @@
   }
 })();
 
-/* ── 13. Kind-50 motion: orbit ring, flourish springs, radial buttons, stagger ── */
-(function kind50Motion() {
+/* ── 13. Jitter 3D Multi-Mode Showreel + Portfolio 3D Motion Engine ──────── */
+(function portfolioAndJitter3DMotion() {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  // stagger index for reveal children
+  // 13a. Stagger index for reveal elements
   document.querySelectorAll(".reveal").forEach(el => {
-    const sibs = Array.from(el.parentElement.children).filter(c => c.classList.contains("reveal"));
+    const parent = el.parentElement;
+    if (!parent) return;
+    const sibs = Array.from(parent.children).filter(c => c.classList.contains("reveal"));
     el.style.setProperty("--i", String(Math.min(sibs.indexOf(el), 6)));
   });
 
-  // radial pill hover origin
+  // 13b. Radial pill hover origin
   document.querySelectorAll(".pill").forEach(p => {
     const set = e => {
       const r = p.getBoundingClientRect();
@@ -689,50 +692,243 @@
     p.addEventListener("pointerleave", set);
   });
 
-  // flourish setup
+  // 13c. 3D Perspective Card Tilt (.tilt-3d-card)
+  if (!reduced) {
+    document.querySelectorAll(".tilt-3d-card").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+        const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+        card.style.transform =
+          "perspective(1100px) rotateX(" + (-ny * 10).toFixed(2) + "deg) rotateY(" + (nx * 12).toFixed(2) + "deg) translate3d(0, -3px, 6px)";
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    });
+  }
+
+  // 13d. Flourish velocity-spring dividers
   const flourishes = Array.from(document.querySelectorAll("[data-flourish]")).map(el => ({
     fill: el.querySelector(".fl-fill"),
     edge: el.querySelector(".fl-edge"),
     last: NaN
   }));
   const drawFlourish = (f, d) => {
-    if (Math.abs(f.last - d) < 0.02) return;
+    if (!f.fill || !f.edge || Math.abs(f.last - d) < 0.02) return;
     f.last = d;
     const base = 40;
     const ctrl = base - 2 * (14 + d);
-    const dPath = "M0 64 L0 " + base + " Q720 " + ctrl + " 1440 " + base + " L1440 64 Z";
-    f.fill.setAttribute("d", dPath);
+    f.fill.setAttribute("d", "M0 64 L0 " + base + " Q720 " + ctrl + " 1440 " + base + " L1440 64 Z");
     f.edge.setAttribute("d", "M0 " + base + " Q720 " + ctrl + " 1440 " + base);
   };
   flourishes.forEach(f => drawFlourish(f, 0));
 
-  // orbit setup
+  // 13e. Interactive 3D Hero Rubik's Cube + Scroll-Docked Mini 3D Cube Navigator
+  const heroCubeStage = document.getElementById("heroCubeStage");
+  const heroCube = document.getElementById("heroCube");
+  const miniCube = document.getElementById("miniCube");
+  const dockedCubeNav = document.getElementById("dockedCubeNav");
+  const dockedCubeLabel = document.getElementById("dockedCubeLabel");
+  const sceneSections = Array.from(document.querySelectorAll("[data-scene-idx]"));
+
+  let cubeRx = -18, cubeRy = 32, cubeVx = 0, cubeVy = 0.035;
+  let cubeDragging = false, cubeLastX = 0, cubeLastY = 0;
+
+  if (heroCubeStage && heroCube) {
+    heroCubeStage.addEventListener("pointerdown", e => {
+      cubeDragging = true;
+      cubeLastX = e.clientX;
+      cubeLastY = e.clientY;
+      heroCubeStage.classList.add("is-dragging");
+      try { heroCubeStage.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    heroCubeStage.addEventListener("pointermove", e => {
+      if (!cubeDragging) return;
+      const dx = e.clientX - cubeLastX;
+      const dy = e.clientY - cubeLastY;
+      cubeLastX = e.clientX;
+      cubeLastY = e.clientY;
+      cubeRy += dx * 0.55;
+      cubeRx = clamp(cubeRx - dy * 0.45, -75, 75);
+      cubeVy = dx * 0.04;
+      cubeVx = -dy * 0.03;
+    });
+    const endCubeDrag = () => {
+      cubeDragging = false;
+      heroCubeStage.classList.remove("is-dragging");
+    };
+    heroCubeStage.addEventListener("pointerup", endCubeDrag);
+    heroCubeStage.addEventListener("pointercancel", endCubeDrag);
+  }
+
+  const miniRotations = [
+    "rotateX(-16deg) rotateY(22deg)",
+    "rotateX(-14deg) rotateY(-90deg)",
+    "rotateX(-14deg) rotateY(-180deg)",
+    "rotateX(-14deg) rotateY(90deg)",
+    "rotateX(-90deg) rotateY(18deg)",
+    "rotateX(90deg) rotateY(-18deg)"
+  ];
+  let activeSceneIdx = 0;
+  let accentTarget = [255, 59, 48];
+  let accentCur = [255, 59, 48];
+
+  const setSceneActive = idx => {
+    activeSceneIdx = idx;
+    const sec = sceneSections[idx];
+    if (!sec) return;
+    const lbl = sec.getAttribute("data-scene-label") || "01 · HERO";
+    const rgbStr = sec.getAttribute("data-scene-accent") || "255, 59, 48";
+    document.documentElement.style.setProperty("--scene-accent-rgb", rgbStr);
+    const parts = rgbStr.split(",").map(s => Number(s.trim()) || 0);
+    if (parts.length === 3) accentTarget = parts;
+    if (dockedCubeLabel) dockedCubeLabel.textContent = lbl;
+    if (miniCube) miniCube.style.transform = miniRotations[idx % miniRotations.length];
+  };
+
+  if ("IntersectionObserver" in window && sceneSections.length) {
+    const sceneIo = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const idx = Number(entry.target.getAttribute("data-scene-idx") || 0);
+            setSceneActive(idx);
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    sceneSections.forEach(s => sceneIo.observe(s));
+  }
+
+  dockedCubeNav?.addEventListener("click", () => {
+    const nextIdx = (activeSceneIdx + 1) % Math.max(1, sceneSections.length);
+    const targetSec = sceneSections[nextIdx];
+    targetSec?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // 13f. Portfolio-Style 3D Coverflow Feature Deck (#coverflowStage)
+  const cfStage = document.getElementById("coverflowStage");
+  const cfCards = cfStage ? Array.from(cfStage.querySelectorAll(".cf-3d-card")) : [];
+  const cfDots = Array.from(document.querySelectorAll("[data-cf-go]"));
+  const cfPrev = document.getElementById("cfPrevBtn");
+  const cfNext = document.getElementById("cfNextBtn");
+  let cfActive = 0;
+
+  const layoutCoverflow = () => {
+    if (!cfStage || !cfCards.length) return;
+    const w = cfStage.clientWidth;
+    const spread = Math.min(255, Math.max(105, w * 0.23));
+    cfCards.forEach((card, i) => {
+      let d = i - cfActive;
+      const abs = Math.abs(d);
+      const tx = d * spread;
+      const tz = -abs * 165;
+      const ry = d * -26;
+      const sc = d === 0 ? 1 : Math.max(0.76, 0.9 - abs * 0.08);
+      card.style.transform =
+        "translate3d(" + tx.toFixed(1) + "px, 0px, " + tz.toFixed(1) + "px) rotateY(" + ry.toFixed(1) + "deg) scale(" + sc.toFixed(3) + ")";
+      card.style.zIndex = String(20 - abs * 4);
+      card.style.opacity = abs > 2 ? "0" : (d === 0 ? "1" : String(Math.max(0.38, 0.78 - (abs - 1) * 0.25)));
+      card.style.filter = d === 0 ? "none" : "brightness(" + Math.max(0.55, 0.8 - abs * 0.12).toFixed(2) + ")";
+      card.classList.toggle("is-active", d === 0);
+    });
+    cfDots.forEach((btn, i) => {
+      const act = i === cfActive;
+      btn.classList.toggle("is-active", act);
+      btn.setAttribute("aria-selected", act ? "true" : "false");
+    });
+  };
+
+  const setCoverflowIndex = idx => {
+    if (!cfCards.length) return;
+    cfActive = (idx + cfCards.length) % cfCards.length;
+    layoutCoverflow();
+  };
+
+  cfCards.forEach((card, i) => {
+    card.addEventListener("click", () => {
+      if (cfActive !== i) setCoverflowIndex(i);
+    });
+  });
+  cfDots.forEach(btn => {
+    btn.addEventListener("click", () => {
+      setCoverflowIndex(Number(btn.getAttribute("data-cf-go") || 0));
+    });
+  });
+  cfPrev?.addEventListener("click", () => setCoverflowIndex(cfActive - 1));
+  cfNext?.addEventListener("click", () => setCoverflowIndex(cfActive + 1));
+
+  if (cfStage) {
+    let cfDrag = false, cfStartX = 0;
+    cfStage.addEventListener("pointerdown", e => {
+      if (e.target.closest("button")) return;
+      cfDrag = true;
+      cfStartX = e.clientX;
+      cfStage.classList.add("is-dragging");
+    });
+    window.addEventListener("pointerup", e => {
+      if (!cfDrag) return;
+      cfDrag = false;
+      cfStage.classList.remove("is-dragging");
+      const dx = e.clientX - cfStartX;
+      if (Math.abs(dx) > 42) {
+        setCoverflowIndex(cfActive + (dx < 0 ? 1 : -1));
+      }
+    });
+    window.addEventListener("resize", layoutCoverflow);
+    layoutCoverflow();
+  }
+
+  // 13g. Jitter 3D Multi-Mode Showreel (#orbitStage: ring / stack / wave)
   const stage = document.getElementById("orbitStage");
   const cards = stage ? Array.from(stage.querySelectorAll(".orbit-card")) : [];
+  const modeBtns = Array.from(document.querySelectorAll("[data-orbit-mode]"));
+  let orbitMode = "ring";
   let rot = 0;
-  let spin = 0; // momentum rad/ms
+  let spin = 0;
   let leanX = 0, leanY = 0, leanTX = 0, leanTY = 0;
   let dragging = false, dragX = 0, dragT = 0;
   let orbitVisible = true;
+  let lastModeManual = 0;
+
+  const setOrbitMode = (m, manual = false) => {
+    orbitMode = m;
+    if (manual) lastModeManual = performance.now();
+    modeBtns.forEach(b => {
+      const act = b.getAttribute("data-orbit-mode") === m;
+      b.classList.toggle("is-active", act);
+      b.setAttribute("aria-selected", act ? "true" : "false");
+    });
+  };
+  modeBtns.forEach(b => {
+    b.addEventListener("click", () => setOrbitMode(b.getAttribute("data-orbit-mode") || "ring", true));
+  });
 
   if (stage) {
     new IntersectionObserver(es => { orbitVisible = es[0].isIntersecting; }, { threshold: 0 }).observe(stage);
     stage.addEventListener("pointermove", e => {
       const r = stage.getBoundingClientRect();
-      leanTX = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      leanTY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      leanTX = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
+      leanTY = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
       if (dragging) {
         const now = performance.now();
         const dx = e.clientX - dragX;
         const dt = Math.max(1, now - dragT);
-        rot += dx * 0.0042;
-        spin = (dx * 0.0042) / dt;
-        dragX = e.clientX; dragT = now;
+        rot += dx * 0.0045;
+        spin = (dx * 0.0045) / dt;
+        dragX = e.clientX;
+        dragT = now;
+        lastModeManual = now;
       }
     });
     stage.addEventListener("pointerleave", () => { leanTX = 0; leanTY = 0; });
     stage.addEventListener("pointerdown", e => {
-      dragging = true; dragX = e.clientX; dragT = performance.now();
+      dragging = true;
+      dragX = e.clientX;
+      dragT = performance.now();
+      lastModeManual = dragT;
       stage.classList.add("is-dragging");
       try { stage.setPointerCapture(e.pointerId); } catch (_) {}
     });
@@ -741,21 +937,49 @@
     stage.addEventListener("pointercancel", end);
   }
 
-  const BASE = reduced ? 0 : 0.00017; // rad per ms, clockwise
+  // 13h. Persistent 3D Showroom Floor & Neon Turntable Canvas (#scene3dCanvas)
+  const bgCanvas = document.getElementById("scene3dCanvas");
+  const bgCtx = bgCanvas ? bgCanvas.getContext("2d") : null;
+  let bgW = 0, bgH = 0;
+  const resizeBg = () => {
+    if (!bgCanvas) return;
+    bgW = bgCanvas.width = window.innerWidth;
+    bgH = bgCanvas.height = window.innerHeight;
+  };
+  resizeBg();
+  window.addEventListener("resize", resizeBg);
+
+  const BASE = reduced ? 0 : 0.00022;
   let lastT = performance.now();
   let lastY = window.scrollY;
-  let fd = 0, fv = 0; // flourish spring state
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  let fd = 0, fv = 0;
 
   const tick = now => {
     const dt = Math.min(48, now - lastT);
     lastT = now;
     const y = window.scrollY;
-    const scrollV = ((y - lastY) / Math.max(1, dt)) * 1000; // px/s
+    const scrollV = ((y - lastY) / Math.max(1, dt)) * 1000;
     const scrollDelta = y - lastY;
     lastY = y;
 
-    // flourish spring (stiffness 140, damping 18, mass 1)
+    // Smoothly interpolate scene accent RGB
+    for (let k = 0; k < 3; k++) {
+      accentCur[k] += (accentTarget[k] - accentCur[k]) * 0.06;
+    }
+
+    // 1. Update 3D Hero Rubik's Cube rotation
+    if (heroCube && !reduced) {
+      if (!cubeDragging) {
+        cubeRy += (0.028 + cubeVy) * dt;
+        cubeRx += cubeVx * dt;
+        cubeVx *= 0.94;
+        cubeVy *= 0.95;
+        cubeRx += (-18 - cubeRx) * 0.02;
+      }
+      heroCube.style.transform = "rotateX(" + cubeRx.toFixed(2) + "deg) rotateY(" + cubeRy.toFixed(2) + "deg)";
+    }
+
+    // 2. Flourish velocity-spring deformation
     if (!reduced && flourishes.length) {
       const target = clamp(scrollV / 900, -1, 1) * 0.7 * 14;
       const s = dt / 1000;
@@ -764,33 +988,136 @@
       flourishes.forEach(f => drawFlourish(f, fd));
     }
 
-    if (stage && orbitVisible) {
+    // 3. Jitter 3D Multi-Mode Showreel cards
+    if (stage && orbitVisible && cards.length) {
       if (!dragging) {
         rot += BASE * dt + spin * dt + scrollDelta * 0.0007;
         spin *= Math.pow(0.94, dt / 16);
         if (Math.abs(spin) < 0.000002) spin = 0;
       }
-      leanX += (leanTX - leanX) * 0.06;
-      leanY += (leanTY - leanY) * 0.06;
+      leanX += (leanTX - leanX) * 0.07;
+      leanY += (leanTY - leanY) * 0.07;
       const w = stage.clientWidth, h = stage.clientHeight;
       const cardW = cards[0] ? cards[0].offsetWidth : 140;
       const cardH = cards[0] ? cards[0].offsetHeight : 100;
-      const Rx = Math.max(90, Math.min(w * 0.48 - cardW * 0.62, 540));
-      const Ry = Math.max(46, Math.min(h * 0.44 - cardH * 0.56, 118));
-      const cy = 0;
+      const Rx = Math.max(85, Math.min(w * 0.48 - cardW * 0.62, 520));
+      const Ry = Math.max(44, Math.min(h * 0.42 - cardH * 0.56, 114));
       const n = cards.length;
+
       for (let i = 0; i < n; i++) {
+        const el = cards[i];
         const th = rot + (i * Math.PI * 2) / n;
         const c = Math.cos(th), s = Math.sin(th);
-        const x = c * Rx + leanX * s * 22;
-        const yy = cy + s * Ry + leanY * c * 10;
-        const sc = 0.82 + 0.28 * (s * 0.5 + 0.5);
-        const el = cards[i];
-        el.style.transform = "translate(-50%,-50%) translate3d(" + x.toFixed(1) + "px," + yy.toFixed(1) + "px,0) rotate(" + (c * -7).toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
-        el.style.zIndex = c < 0 ? 3 : 1;
-        el.style.filter = c < 0 ? "none" : "brightness(" + (0.62 + 0.3 * (1 - c * 0.5)).toFixed(2) + ")";
+
+        if (orbitMode === "ring") {
+          // True 3D cylindrical/orbital showreel
+          const x = c * Rx + leanX * s * 22;
+          const yy = s * Ry + leanY * c * 12;
+          const z = s * 140;
+          const ry = -c * 24 + leanX * 14;
+          const rx = -leanY * 12;
+          const rz = c * -5;
+          const sc = 0.8 + 0.28 * (s * 0.5 + 0.5);
+          el.style.transform =
+            "translate(-50%,-50%) translate3d(" +
+            x.toFixed(1) + "px," + yy.toFixed(1) + "px," + z.toFixed(1) + "px) rotateX(" +
+            rx.toFixed(1) + "deg) rotateY(" + ry.toFixed(1) + "deg) rotateZ(" + rz.toFixed(1) + "deg) scale(" + sc.toFixed(3) + ")";
+          el.style.zIndex = String(Math.round(50 + s * 30));
+          el.style.filter = s > -0.15 ? "none" : "brightness(" + (0.64 + 0.32 * (s + 1) * 0.5).toFixed(2) + ")";
+        } else if (orbitMode === "stack") {
+          // Jitter share-your-work 3D angled Z-pop cascade
+          const rel = ((i - Math.floor((rot * 1.4) % n) + n) % n) - (n - 1) / 2;
+          const spreadX = Math.min(Rx * 0.26, 95);
+          const x = rel * spreadX + Math.sin(now * 0.002 + i) * 10 + leanX * 18;
+          const yy = Math.cos(now * 0.0024 + i * 0.9) * (Ry * 0.48) + leanY * 14;
+          const z = (n - Math.abs(rel) * 1.8) * 22;
+          const rz = (i % 2 === 0 ? 1 : -1) * (4 + (i % 3) * 3.2) + leanX * 6;
+          const ry = rel * -11 + leanX * 16;
+          const rx = -leanY * 14;
+          const sc = 1.04 - Math.abs(rel) * 0.055;
+          el.style.transform =
+            "translate(-50%,-50%) translate3d(" +
+            x.toFixed(1) + "px," + yy.toFixed(1) + "px," + z.toFixed(1) + "px) rotateX(" +
+            rx.toFixed(1) + "deg) rotateY(" + ry.toFixed(1) + "deg) rotateZ(" + rz.toFixed(1) + "deg) scale(" + sc.toFixed(3) + ")";
+          el.style.zIndex = String(Math.round(60 - Math.abs(rel) * 8));
+          el.style.filter = Math.abs(rel) < 1.6 ? "none" : "brightness(0.76)";
+        } else {
+          // Jitter orbit-social-media-showreel 3D horizontal filmstrip wave
+          const norm = i - (n - 1) / 2;
+          const stepX = (Rx * 2) / Math.max(1, n - 1);
+          const x = norm * stepX;
+          const wave = Math.sin(rot * 2.2 + i * 0.65);
+          const yy = wave * (Ry * 0.58) + leanY * 12;
+          const z = Math.cos(rot * 2.2 + i * 0.65) * 95;
+          const ry = norm * -9 + leanX * 14;
+          const rz = wave * 6;
+          const sc = 0.88 + 0.16 * ((z + 95) / 190);
+          el.style.transform =
+            "translate(-50%,-50%) translate3d(" +
+            x.toFixed(1) + "px," + yy.toFixed(1) + "px," + z.toFixed(1) + "px) rotateY(" +
+            ry.toFixed(1) + "deg) rotateZ(" + rz.toFixed(1) + "deg) scale(" + sc.toFixed(3) + ")";
+          el.style.zIndex = String(Math.round(50 + z * 0.3));
+          el.style.filter = z > -20 ? "none" : "brightness(0.75)";
+        }
       }
     }
+
+    // 4. Render Persistent 3D Showroom Grid & Turntable Ring (#scene3dCanvas)
+    if (bgCtx && bgW > 0 && bgH > 0) {
+      bgCtx.clearRect(0, 0, bgW, bgH);
+      const rC = Math.round(accentCur[0]);
+      const gC = Math.round(accentCur[1]);
+      const bC = Math.round(accentCur[2]);
+      const horizonY = bgH * 0.56;
+      const cx = bgW * 0.5;
+
+      // Perspective floor radial lines
+      bgCtx.strokeStyle = "rgba(" + rC + "," + gC + "," + bC + ",0.085)";
+      bgCtx.lineWidth = 1;
+      const numRays = 14;
+      for (let i = -numRays; i <= numRays; i++) {
+        const topX = cx + i * (bgW * 0.045);
+        const botX = cx + i * (bgW * 0.22);
+        bgCtx.beginPath();
+        bgCtx.moveTo(topX, horizonY);
+        bgCtx.lineTo(botX, bgH);
+        bgCtx.stroke();
+      }
+
+      // Scrolling horizontal perspective floor lines
+      const phase = ((y * 0.15 + now * 0.025) % 40) / 40;
+      for (let j = 0; j < 9; j++) {
+        const t = Math.pow((j + phase) / 9, 1.85);
+        const py = horizonY + t * (bgH - horizonY);
+        bgCtx.strokeStyle = "rgba(0, 229, 255," + (0.02 + t * 0.09).toFixed(3) + ")";
+        bgCtx.beginPath();
+        bgCtx.moveTo(0, py);
+        bgCtx.lineTo(bgW, py);
+        bgCtx.stroke();
+      }
+
+      // Showroom 3D Turntable Ellipse Ring
+      const ringRx = Math.min(bgW * 0.36, 460);
+      const ringRy = ringRx * 0.24;
+      const ringY = bgH * 0.76;
+      bgCtx.save();
+      bgCtx.strokeStyle = "rgba(" + rC + "," + gC + "," + bC + ",0.22)";
+      bgCtx.lineWidth = 1.6;
+      bgCtx.beginPath();
+      bgCtx.ellipse(cx, ringY, ringRx, ringRy, 0, 0, Math.PI * 2);
+      bgCtx.stroke();
+
+      // Orbiting neon node on showroom turntable
+      const nodeAng = now * 0.0009 + y * 0.002;
+      const nx = cx + Math.cos(nodeAng) * ringRx;
+      const ny = ringY + Math.sin(nodeAng) * ringRy;
+      bgCtx.fillStyle = "rgba(0, 229, 255, 0.85)";
+      bgCtx.beginPath();
+      bgCtx.arc(nx, ny, 3.2, 0, Math.PI * 2);
+      bgCtx.fill();
+      bgCtx.restore();
+    }
+
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);

@@ -3,36 +3,53 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SecureSphere — Real-Time Private Collaboration for Android &amp; Web</title>
+  <title>SecureSphere — 3D Real-Time Private Collaboration for Android &amp; Web</title>
   <meta name="description" content="Download SecureSphere for Android or launch instantly on the web. Private rooms for encrypted team chat, live whiteboard, two-way WebRTC voice channels, multiplayer 3D Ludo &amp; Chess, and Gemini AI." />
   <link rel="icon" type="image/png" href="/securesphere-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/download.css?v=14" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/download.css?v=15" />
 </head>
 <body>
+  <!-- Portfolio-Inspired Persistent 3D Showroom Floor & Neon Turntable Canvas -->
+  <canvas class="scene-3d-canvas" id="scene3dCanvas" aria-hidden="true"></canvas>
+  <div class="scene-3d-vignette" aria-hidden="true"></div>
+
   <!-- Smooth Mouse-Tracking Cursor Elements -->
   <div class="ss-cursor-halo" id="ssCursorHalo" aria-hidden="true"></div>
   <div class="ss-cursor-dot" id="ssCursorDot" aria-hidden="true"></div>
   <div class="ss-cursor-pill" id="ssCursorPill" aria-hidden="true"></div>
 
-  <!-- Midnight-Glass Sticky Navigation -->
+  <!-- Portfolio-Inspired Scroll-Docked Mini 3D Rubik's Cube Navigator -->
+  <button class="docked-cube-nav" id="dockedCubeNav" type="button" aria-label="Jump to next 3D section" data-cursor="3D Section Jump ↻">
+    <div class="mini-cube-scene">
+      <div class="mini-cube" id="miniCube">
+        <div class="mc-face mc-front"><span>01</span></div>
+        <div class="mc-face mc-right"><span>02</span></div>
+        <div class="mc-face mc-back"><span>03</span></div>
+        <div class="mc-face mc-left"><span>04</span></div>
+        <div class="mc-face mc-top"><span>05</span></div>
+        <div class="mc-face mc-bottom"><span>06</span></div>
+      </div>
+    </div>
+    <span class="docked-cube-label" id="dockedCubeLabel">01 · HERO</span>
+  </button>
+
+  <!-- Midnight-Glass Sticky Navigation (Streamlined) -->
   <header class="site-header" id="siteHeader">
     <div class="nav-inner">
-      <a class="brand-lockup" href="#top" data-cursor="SecureSphere">
+      <a class="brand-lockup" href="#top" data-cursor="SecureSphere 3D">
         <img src="/securesphere-icon.png" alt="SecureSphere Logo" />
         <span>SecureSphere</span>
         <span class="brand-tag">v{{APP_VERSION}}</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#showcase">Showcase</a>
-        <a href="#about">Vision</a>
-        <a href="#features">Characteristics</a>
-        <a href="#screens">Mobile App</a>
-        <a href="#making">Architecture</a>
-        <a href="#partners">Partners</a>
+        <a href="#orbit">3D Showreel</a>
+        <a href="#showcase">Cinema</a>
+        <a href="#features">3D Deck</a>
+        <a href="#partners">Powered By</a>
         <a href="#creator">Creator</a>
       </nav>
 
@@ -44,79 +61,105 @@
 
     <div class="announcement-bar" id="announcementBar">
       <span class="badge-new">v{{APP_VERSION}}</span>
-      <span>Native Android WebRTC voice with global Metered TURN relay, WhatsApp-style in-chat call bar &amp; responsive mobile UI.</span>
+      <span>Native Android WebRTC voice with global Metered TURN relay, WhatsApp-style call bar &amp; interactive 3D showcase.</span>
       <a class="announcement-link" href="#creator">Meet the creator &rarr;</a>
       <button class="announcement-close" id="announcementClose" type="button" aria-label="Dismiss announcement">&times;</button>
     </div>
   </header>
 
   <main id="top">
-    <!-- 01 · Snapa Midnight-Navy Editorial Hero + Reactive Micro-Particles -->
-    <section class="hero-section">
+    <!-- 01 · 3D Hero Stage + Interactive 3D Rubik's Cube + Cursor-Tracking Brand Gradient & Typewriter -->
+    <section class="hero-section" data-scene-idx="0" data-scene-label="01 · HERO" data-scene-accent="255, 59, 48">
       <canvas class="hero-canvas" id="heroParticles" aria-hidden="true"></canvas>
       <div class="hero-ambient-beam" aria-hidden="true"></div>
 
       <div class="hero-editorial-shell">
-        <div class="hero-top-grid">
-          <div class="hero-wordmark-col reveal-hero">
+        <div class="hero-3d-split">
+          <div class="hero-wordmark-col reveal">
             <div class="hero-kicker">
               <span class="live-dot"></span>
-              <span>PRIVATE ROOM WORKSPACE · ANDROID &amp; WEB LIVE</span>
+              <span>3D PRIVATE WORKSPACE · ANDROID APK &amp; WEB LIVE</span>
             </div>
             <div class="hero-mega-word" id="heroBrandWord"><span class="hero-brand-gradient">SecureSphere</span><span class="vermilion-dot">.</span></div>
-          </div>
-
-          <div class="hero-emblem-card reveal-hero" data-cursor="v{{APP_VERSION}}">
-            <div class="hero-emblem-aura" aria-hidden="true"></div>
-            <img class="hero-emblem" src="/securesphere-icon.png" alt="SecureSphere Shield Emblem" />
-            <div class="hero-emblem-meta">
-              <span class="mono-tag">BUILD v{{APP_VERSION}}</span>
-              <span>Zero Ads · Free Forever</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-split-bottom">
-          <div class="hero-micro-captions reveal-hero">
-            <span>A New Standard for Real-Time Rooms</span>
-            <span>Two-Way Native WebRTC Voice Mesh</span>
-            <span>Synced Web Workspace + Standalone Android App</span>
-          </div>
-
-          <div class="hero-statement-col reveal-hero">
             <h1 class="hero-title"><span id="heroTypewriter">One encrypted room for team chat, voice, whiteboard, games &amp; Gemini AI</span><span class="rainbow-caret" aria-hidden="true"></span></h1>
+
             <div class="hero-cta-row">
               <a class="pill pill-white pill-lg" href="{{APK_URL}}" {{APK_ATTRS}} data-cursor="↓ Download v{{APP_VERSION}}">
                 &#11015; Download Android (.APK)
               </a>
-              <a class="pill pill-glass pill-lg" href="/" data-cursor="Launch Web App ↗">
+              <a class="pill pill-cyan pill-lg" href="/" data-cursor="Launch Web App ↗">
                 Open Web App ↗
               </a>
-              <a class="pill pill-accent pill-lg" href="#showcase" data-cursor="▶ Watch Voiced Film">
+              <a class="pill pill-glass pill-lg" href="#showcase" data-cursor="▶ Watch Voiced Film">
                 &#9654; Showcase Film
               </a>
+            </div>
+          </div>
+
+          <!-- Portfolio-Inspired Interactive 3D Rubik's Cube Centerpiece -->
+          <div class="hero-cube-col reveal">
+            <div class="hero-cube-stage" id="heroCubeStage" data-cursor="Drag 3D Cube ↻" aria-label="Interactive 3D Rubik's Cube">
+              <div class="hero-cube-aura" aria-hidden="true"></div>
+              <div class="portfolio-cube" id="heroCube">
+                <div class="pc-face pc-front">
+                  <span class="pc-idx">01 · APK</span>
+                  <img src="/securesphere-icon.png" alt="SecureSphere" />
+                  <strong>v{{APP_VERSION}}</strong>
+                </div>
+                <div class="pc-face pc-right">
+                  <span class="pc-idx">02 · VOICE</span>
+                  <strong>WebRTC</strong>
+                  <small>Metered TURN</small>
+                </div>
+                <div class="pc-face pc-back">
+                  <span class="pc-idx">03 · CANVAS</span>
+                  <strong>Board</strong>
+                  <small>60fps Vector</small>
+                </div>
+                <div class="pc-face pc-left">
+                  <span class="pc-idx">04 · LOUNGE</span>
+                  <strong>3D Ludo</strong>
+                  <small>Chess &amp; YT</small>
+                </div>
+                <div class="pc-face pc-top">
+                  <span class="pc-idx">05 · AI</span>
+                  <strong>Gemini</strong>
+                  <small>Room SSE</small>
+                </div>
+                <div class="pc-face pc-bottom">
+                  <span class="pc-idx">06 · ZERO ADS</span>
+                  <strong>Free</strong>
+                  <small>Keystore</small>
+                </div>
+              </div>
+              <div class="hero-cube-floor-shadow" aria-hidden="true"></div>
+              <span class="cube-drag-hint">DRAG TO ROTATE IN 3D &middot; SCROLL TO DOCK</span>
             </div>
           </div>
         </div>
 
         <div class="hero-metrics-strip">
-          <div class="metric-tile reveal" data-cursor="Signed APK v{{APP_VERSION}}">
-            <span class="metric-idx">01</span>
+          <div class="metric-tile tilt-3d-card reveal" data-cursor="Signed APK v{{APP_VERSION}}">
+            <span class="top-specular-line"></span>
+            <span class="metric-idx">01 · RELEASE</span>
             <span class="metric-val">v{{APP_VERSION}}</span>
             <span class="metric-lbl">Signed Android APK &amp; live HTTPS web app</span>
           </div>
-          <div class="metric-tile reveal" data-cursor="Native UI">
-            <span class="metric-idx">02</span>
+          <div class="metric-tile tilt-3d-card reveal" data-cursor="Native UI">
+            <span class="top-specular-line"></span>
+            <span class="metric-idx">02 · MOBILE</span>
             <span class="metric-val">16 Screens</span>
-            <span class="metric-lbl">Pure Expo React Native TypeScript mobile suite</span>
+            <span class="metric-lbl">Expo React Native TypeScript mobile suite</span>
           </div>
-          <div class="metric-tile reveal" data-cursor="Global TURN">
-            <span class="metric-idx">03</span>
+          <div class="metric-tile tilt-3d-card reveal" data-cursor="Global TURN">
+            <span class="top-specular-line"></span>
+            <span class="metric-idx">03 · AUDIO MESH</span>
             <span class="metric-val">STUN + TURN</span>
             <span class="metric-lbl">Cross-network 5G &harr; Wi-Fi peer voice relays</span>
           </div>
-          <div class="metric-tile reveal" data-cursor="Zero Paywalls">
-            <span class="metric-idx">04</span>
+          <div class="metric-tile tilt-3d-card reveal" data-cursor="Zero Paywalls">
+            <span class="top-specular-line"></span>
+            <span class="metric-idx">04 · PRIVACY</span>
             <span class="metric-val">$0 Forever</span>
             <span class="metric-lbl">Private room isolation with Keystore security</span>
           </div>
@@ -124,29 +167,45 @@
       </div>
     </section>
 
-    <!-- 01b · Orbit stage (Clean card ring with zero overlapping background text) -->
-    <section class="orbit-section" id="orbit" aria-label="SecureSphere feature orbit">
-      <div class="orbit-kicker reveal">CHAT · VOICE · WHITEBOARD · GAMES · GEMINI</div>
-      <div class="orbit-stage" id="orbitStage">
-        <div class="orbit-card"><img src="/media/3d-hero.jpg" alt="" draggable="false" /></div>
-        <div class="orbit-card"><img src="/media/app-chat.jpg" alt="" draggable="false" /></div>
-        <div class="orbit-card"><img src="/media/3d-voice.jpg" alt="" draggable="false" /></div>
-        <div class="orbit-card"><img src="/media/3d-games.jpg" alt="" draggable="false" /></div>
-        <div class="orbit-card"><img src="/media/app-whiteboard.jpg" alt="" draggable="false" /></div>
-        <div class="orbit-card"><img src="/media/3d-workspace.jpg" alt="" draggable="false" /></div>
-        <div class="orbit-card"><img src="/media/app-gemini.jpg" alt="" draggable="false" /></div>
-        <div class="orbit-card"><img src="/media/3d-architecture.jpg" alt="" draggable="false" /></div>
-        <div class="orbit-card"><img src="/media/3d-crossplatform.jpg" alt="" draggable="false" /></div>
+    <!-- 02 · Jitter Orbit + Share-Your-Work 3D Showreel Stage (Zero Background Text Behind Cards) -->
+    <section class="orbit-section" id="orbit" aria-label="SecureSphere 3D motion showreel" data-scene-idx="1" data-scene-label="02 · 3D SHOWREEL" data-scene-accent="0, 229, 255">
+      <div class="orbit-top-bar reveal">
+        <div class="orbit-kicker">01 · INTERACTIVE 3D SHOWREEL &middot; JITTER ORBIT &amp; SHARE-YOUR-WORK MOTION</div>
+        <div class="orbit-mode-pills" role="tablist" aria-label="3D Showreel Choreography Mode">
+          <button class="orbit-mode-pill is-active" data-orbit-mode="ring" type="button" role="tab" aria-selected="true">01 · 3D Orbit Ring</button>
+          <button class="orbit-mode-pill" data-orbit-mode="stack" type="button" role="tab" aria-selected="false">02 · 3D Pop Stack</button>
+          <button class="orbit-mode-pill" data-orbit-mode="wave" type="button" role="tab" aria-selected="false">03 · 3D Wave Strip</button>
+        </div>
       </div>
-      <div class="orbit-cta-wrap">
-        <a class="pill pill-white pill-lg reveal" href="#showcase" data-cursor="Watch the film">Watch the film</a>
+
+      <div class="orbit-stage" id="orbitStage" data-cursor="Drag 3D Ring ⟷">
+        <div class="orbit-3d-turntable" aria-hidden="true"></div>
+        <div class="orbit-card"><img src="/media/3d-hero.jpg" alt="SecureSphere 3D Hero" draggable="false" /><span class="orbit-card-tag">01 · ROOMS</span></div>
+        <div class="orbit-card"><img src="/media/app-chat.jpg" alt="Encrypted Team Chat" draggable="false" /><span class="orbit-card-tag">02 · CHAT</span></div>
+        <div class="orbit-card"><img src="/media/3d-voice.jpg" alt="WebRTC Voice Channels" draggable="false" /><span class="orbit-card-tag">03 · VOICE</span></div>
+        <div class="orbit-card"><img src="/media/3d-games.jpg" alt="3D Ludo & Chess" draggable="false" /><span class="orbit-card-tag">04 · GAMES</span></div>
+        <div class="orbit-card"><img src="/media/app-whiteboard.jpg" alt="Vector Whiteboard" draggable="false" /><span class="orbit-card-tag">05 · BOARD</span></div>
+        <div class="orbit-card"><img src="/media/3d-workspace.jpg" alt="Unified Workspace" draggable="false" /><span class="orbit-card-tag">06 · SYNC</span></div>
+        <div class="orbit-card"><img src="/media/app-gemini.jpg" alt="Gemini AI Assistant" draggable="false" /><span class="orbit-card-tag">07 · GEMINI</span></div>
+        <div class="orbit-card"><img src="/media/3d-architecture.jpg" alt="System Architecture" draggable="false" /><span class="orbit-card-tag">08 · STACK</span></div>
+        <div class="orbit-card"><img src="/media/3d-crossplatform.jpg" alt="Android & Web Sync" draggable="false" /><span class="orbit-card-tag">09 · APK</span></div>
+      </div>
+
+      <div class="orbit-cta-wrap reveal">
+        <a class="pill pill-white pill-lg" href="#showcase" data-cursor="Watch the film">Watch the film</a>
       </div>
     </section>
 
-<!-- 02 · Full-Width 16:9 Stabilized Cinema Stage (Fixed Mobile Fullscreen Scaling) -->
-    <section class="cinema-section" id="showcase">
+    <!-- 03 · 16:9 3D Cinema Stage (Uncropped Mobile Fullscreen Fix Preserved) -->
+    <section class="cinema-section" id="showcase" data-scene-idx="2" data-scene-label="03 · CINEMA" data-scene-accent="222, 41, 0">
+      <div class="section-compact-head reveal">
+        <span class="explorer-eyebrow">02 · VOICED PRODUCT FILM</span>
+        <h2 class="section-title">See SecureSphere in motion<span class="vermilion-dot">.</span></h2>
+      </div>
+
       <div class="cinema-ambient-glow" aria-hidden="true"></div>
-      <div class="cinema-stage" id="cinemaStage" data-cursor="▶ Play / Pause">
+      <div class="cinema-stage reveal" id="cinemaStage" data-cursor="▶ Play / Pause">
+        <span class="top-specular-line"></span>
         <video
           id="showcaseVideo"
           class="cinema-video"
@@ -192,7 +251,7 @@
         </div>
       </div>
 
-      <div class="chapter-pills" id="chapterPills" aria-label="Video chapters">
+      <div class="chapter-pills reveal" id="chapterPills" aria-label="Video chapters">
         <button class="chapter-pill is-active" data-seek="0" type="button">01 Hero</button>
         <button class="chapter-pill" data-seek="20.85" type="button">02 Instant Rooms</button>
         <button class="chapter-pill" data-seek="41.46" type="button">03 Web + App</button>
@@ -202,278 +261,128 @@
         <button class="chapter-pill" data-seek="117.92" type="button">07 Ludo &amp; Chess</button>
         <button class="chapter-pill" data-seek="136.63" type="button">08 Gemini AI</button>
         <button class="chapter-pill" data-seek="155.61" type="button">09 Mobile Craft</button>
-        <button class="chapter-pill" data-seek="176.1" type="button">10 Full-Stack</button>
-        <button class="chapter-pill" data-seek="195.92" type="button">11 Download Now</button>
+        <button class="chapter-pill" data-seek="176.68" type="button">10 Stack</button>
+        <button class="chapter-pill" data-seek="194.28" type="button">11 Download</button>
       </div>
     </section>
 
-    <!-- 03 · Snapa Warm Ivory Curtain Manifesto (#faf3ef + #de2900) -->
-    <div class="flourish" data-flourish aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path class="fl-fill" d=""/><path class="fl-edge" d=""/></svg></div>
-    <section class="editorial-about-curtain" id="about">
-      <div class="curtain-inner">
-        <div class="curtain-eyebrow reveal">02 · PRODUCT PHILOSOPHY</div>
-        <h2 class="curtain-manifesto reveal" id="scrollManifesto">
-          <span class="manifesto-line is-lit">No bloated feeds.</span>
-          <span class="manifesto-line">No scattered team links.</span>
-          <span class="manifesto-line">Your phone and browser share</span>
-          <span class="manifesto-line">one fast encrypted room.</span>
-        </h2>
-
-        <div class="curtain-subgrid reveal">
-          <p class="curtain-lead">
-            Built for friends, study squads, and engineering teams who want real-time chat, infinite whiteboard drawing, instant WebRTC voice channels, 3D board games, and Gemini AI unified in a single zero-friction workspace.
-          </p>
-
-          <div class="curtain-bento-mini">
-            <div class="ivory-card reveal">
-              <span class="ivory-num">01</span>
-              <h3>Zero-Trust Isolation</h3>
-              <p>Per-room membership, salted bcrypt hashes, hardware Keystore JWTs &amp; Owner controls.</p>
-            </div>
-            <div class="ivory-card reveal">
-              <span class="ivory-num">02</span>
-              <h3>Native Audio Mesh</h3>
-              <p>Two-way WebRTC voice calls with global Metered STUN + TURN relays &amp; WhatsApp-style chat bar.</p>
-            </div>
-            <div class="ivory-card reveal">
-              <span class="ivory-num">03</span>
-              <h3>Infinite Canvas &amp; Play</h3>
-              <p>Pinch-zoom SVG whiteboard, tumbling 3D Ludo dice with WAV SFX, timed Chess &amp; YouTube queue.</p>
-            </div>
-            <div class="ivory-card reveal">
-              <span class="ivory-num">04</span>
-              <h3>Grounded Gemini AI</h3>
-              <p>Streaming SSE room briefings, action extraction &amp; crisp Unicode math formatting.</p>
-            </div>
-          </div>
-        </div>
+    <!-- 04 · Portfolio-Inspired Interactive 3D Coverflow Feature Deck (Replaces Long Text Sections) -->
+    <section class="coverflow-section" id="features" data-scene-idx="3" data-scene-label="04 · 3D DECK" data-scene-accent="127, 92, 255">
+      <div class="section-compact-head reveal">
+        <span class="explorer-eyebrow">03 · INTERACTIVE 3D FEATURE DECK</span>
+        <h2 class="section-title">Five synchronized engines. One 3D deck<span class="vermilion-dot">.</span></h2>
       </div>
-    </section>
 
-    <!-- 04 · Snapa Signature Characteristics Showcase (Sticky Visual + Numbered Rows) -->
-    <section class="characteristics-section" id="features">
-      <div class="characteristics-shell">
-        <div class="char-visual-col">
-          <div class="char-sticky-frame" id="charStickyFrame">
-            <div class="char-slide is-active" data-char-slide="0">
-              <img src="/media/3d-crossplatform.jpg" alt="Cross-Platform Web and Android Room Sync" loading="lazy" />
-              <div class="char-slide-badge">01 · Cross-Platform Engine</div>
+      <div class="coverflow-3d-shell reveal">
+        <button class="cf-nav-btn cf-prev" id="cfPrevBtn" type="button" aria-label="Previous 3D card" data-cursor="Prev 3D Card ‹">&lsaquo;</button>
+        <button class="cf-nav-btn cf-next" id="cfNextBtn" type="button" aria-label="Next 3D card" data-cursor="Next 3D Card ›">&rsaquo;</button>
+
+        <div class="coverflow-3d-stage" id="coverflowStage" data-cursor="Drag or Click 3D Cards ⟷">
+          <article class="cf-3d-card is-active" data-cf-index="0">
+            <span class="top-specular-line"></span>
+            <div class="hologram-glow" aria-hidden="true"></div>
+            <div class="cf-card-media">
+              <img src="/media/app-chat.jpg" alt="Encrypted Team Chat & WhatsApp-Style Voice Bar" loading="lazy" draggable="false" />
+              <span class="cf-card-badge">01 / 05 &middot; CHAT + CALL BAR</span>
             </div>
-            <div class="char-slide" data-char-slide="1">
-              <img src="/media/3d-workspace.jpg" alt="Encrypted Team Chat and Live Vector Whiteboard" loading="lazy" />
-              <div class="char-slide-badge">02 · Live Chat &amp; Whiteboard</div>
+            <div class="cf-card-body">
+              <h3>Encrypted Chat &amp; In-Chat Voice Bar</h3>
+              <p>Threaded replies, emoji reactions, file vault, and an instant WhatsApp-style Join Voice / Mute / Speaker call strip built right into chat.</p>
+              <div class="cf-tag-row">
+                <span>Socket.IO Rooms</span>
+                <span>In-Chat Voice</span>
+                <span>15 MB File Vault</span>
+              </div>
             </div>
-            <div class="char-slide" data-char-slide="2">
-              <img src="/media/3d-voice.jpg" alt="Native Two-Way WebRTC Voice Channels" loading="lazy" />
-              <div class="char-slide-badge">03 · WebRTC + TURN Audio</div>
+          </article>
+
+          <article class="cf-3d-card" data-cf-index="1">
+            <span class="top-specular-line"></span>
+            <div class="hologram-glow" aria-hidden="true"></div>
+            <div class="cf-card-media">
+              <img src="/media/3d-voice.jpg" alt="Two-Way WebRTC Voice Mesh" loading="lazy" draggable="false" />
+              <span class="cf-card-badge">02 / 05 &middot; WEBRTC + TURN</span>
             </div>
-            <div class="char-slide" data-char-slide="3">
-              <img src="/media/3d-games.jpg" alt="3D Ludo Dice, Live Chess and YouTube Watch Party" loading="lazy" />
-              <div class="char-slide-badge">04 · 3D Ludo &amp; Games Lounge</div>
+            <div class="cf-card-body">
+              <h3>Native Two-Way WebRTC Voice Mesh</h3>
+              <p>Cross-network 5G-to-Wi-Fi audio powered by Metered global TURN relays, polite-peer glare rollback, and Android Bluetooth/speakerphone routing.</p>
+              <div class="cf-tag-row">
+                <span>Metered TURN</span>
+                <span>6 STUN + 4 TURN</span>
+                <span>12s Watchdog</span>
+              </div>
             </div>
-            <div class="char-slide" data-char-slide="4">
-              <img src="/media/3d-architecture.jpg" alt="Grounded Gemini AI SSE Assistant" loading="lazy" />
-              <div class="char-slide-badge">05 · Grounded Gemini AI</div>
+          </article>
+
+          <article class="cf-3d-card" data-cf-index="2">
+            <span class="top-specular-line"></span>
+            <div class="hologram-glow" aria-hidden="true"></div>
+            <div class="cf-card-media">
+              <img src="/media/app-whiteboard.jpg" alt="Collaborative Vector Whiteboard" loading="lazy" draggable="false" />
+              <span class="cf-card-badge">03 / 05 &middot; 60FPS CANVAS</span>
             </div>
-          </div>
+            <div class="cf-card-body">
+              <h3>Infinite Multi-Page Vector Whiteboard</h3>
+              <p>Co-sketch diagrams with freehand ink, laser pointers, sticky notes, shapes, undo/redo history, and sub-25ms live peer cursor tracking.</p>
+              <div class="cf-tag-row">
+                <span>Live Cursors</span>
+                <span>Multi-Page Deck</span>
+                <span>PNG Export</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cf-3d-card" data-cf-index="3">
+            <span class="top-specular-line"></span>
+            <div class="hologram-glow" aria-hidden="true"></div>
+            <div class="cf-card-media">
+              <img src="/media/3d-games.jpg" alt="3D Ludo, Chess & Watch Party" loading="lazy" draggable="false" />
+              <span class="cf-card-badge">04 / 05 &middot; 3D LOUNGE</span>
+            </div>
+            <div class="cf-card-body">
+              <h3>3D Tumbling Ludo, Chess &amp; Watch Party</h3>
+              <p>Server-validated 4-player Ludo with 3D tumbling dice &amp; synthesized audio SFX, full legal Chess, and synchronized YouTube Watch Parties.</p>
+              <div class="cf-tag-row">
+                <span>3D Dice Physics</span>
+                <span>Legal Chess</span>
+                <span>YouTube Sync</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cf-3d-card" data-cf-index="4">
+            <span class="top-specular-line"></span>
+            <div class="hologram-glow" aria-hidden="true"></div>
+            <div class="cf-card-media">
+              <img src="/media/app-gemini.jpg" alt="Grounded Gemini AI & Android APK" loading="lazy" draggable="false" />
+              <span class="cf-card-badge">05 / 05 &middot; GEMINI AI + APK</span>
+            </div>
+            <div class="cf-card-body">
+              <h3>Grounded Gemini AI &amp; 15-Second APK Setup</h3>
+              <p>Streaming SSE room summaries, action-item extraction, and a standalone signed Android APK (v{{APP_VERSION}}) with hardware Keystore auth.</p>
+              <div class="cf-tag-row">
+                <span>Gemini SSE</span>
+                <span>Expo SDK 58</span>
+                <span>Keystore Auth</span>
+              </div>
+            </div>
+          </article>
         </div>
 
-        <div class="char-list-col">
-          <div class="char-header">
-            <span class="char-kicker">Characteristics</span>
-            <h2 class="char-heading">Built as one synchronized organism.</h2>
-          </div>
-
-          <div class="char-rows" id="charRows">
-            <button class="char-row is-active" type="button" data-char-idx="0" data-cursor="01 Sync Engine">
-              <div class="char-row-top">
-                <span class="char-num">01.</span>
-                <span class="char-title">Unified Web &amp; Android Room Engine</span>
-                <span class="char-dot" aria-hidden="true"></span>
-              </div>
-              <p class="char-desc">One Express 5 + Socket.IO + SQLite WAL core powers both desktop browsers and the native Android APK with identical tokens and zero sync lag.</p>
-            </button>
-
-            <button class="char-row" type="button" data-char-idx="1" data-cursor="02 Collaboration">
-              <div class="char-row-top">
-                <span class="char-num">02.</span>
-                <span class="char-title">Encrypted Team Chat &amp; Vector Whiteboard</span>
-                <span class="char-dot" aria-hidden="true"></span>
-              </div>
-              <p class="char-desc">Threaded replies, emoji reactions, inline PDF/media preview, and an infinite SVG whiteboard mapped accurately to desktop coordinates.</p>
-            </button>
-
-            <button class="char-row" type="button" data-char-idx="2" data-cursor="03 Voice Audio">
-              <div class="char-row-top">
-                <span class="char-num">03.</span>
-                <span class="char-title">Two-Way WebRTC Voice Inside Team Chat</span>
-                <span class="char-dot" aria-hidden="true"></span>
-              </div>
-              <p class="char-desc">Start calls straight from the Chat header bar with live mute, speakerphone/earpiece switch, native Android audio permissions, and Metered TURN relays.</p>
-            </button>
-
-            <button class="char-row" type="button" data-char-idx="3" data-cursor="04 Lounge Games">
-              <div class="char-row-top">
-                <span class="char-num">04.</span>
-                <span class="char-title">3D Tumbling Ludo Dice, Chess &amp; YouTube</span>
-                <span class="char-dot" aria-hidden="true"></span>
-              </div>
-              <p class="char-desc">Animated 3D Ludo dice with real multi-bounce PCM audio SFX, timed multiplayer Chess, Tic Tac Toe, and synchronized YouTube playback.</p>
-            </button>
-
-            <button class="char-row" type="button" data-char-idx="4" data-cursor="05 Gemini AI">
-              <div class="char-row-top">
-                <span class="char-num">05.</span>
-                <span class="char-title">Grounded Gemini AI Intelligence</span>
-                <span class="char-dot" aria-hidden="true"></span>
-              </div>
-              <p class="char-desc">Real-time SSE chat summaries, action item extraction, Markdown tables, code blocks, and clean Unicode math typography grounded in room context.</p>
-            </button>
-          </div>
+        <div class="cf-dock-bar" role="tablist" aria-label="Select 3D feature card">
+          <button class="cf-dock-pill is-active" data-cf-go="0" type="button" role="tab" aria-selected="true">01 · Chat &amp; Call Bar</button>
+          <button class="cf-dock-pill" data-cf-go="1" type="button" role="tab" aria-selected="false">02 · WebRTC Voice</button>
+          <button class="cf-dock-pill" data-cf-go="2" type="button" role="tab" aria-selected="false">03 · Whiteboard</button>
+          <button class="cf-dock-pill" data-cf-go="3" type="button" role="tab" aria-selected="false">04 · 3D Games</button>
+          <button class="cf-dock-pill" data-cf-go="4" type="button" role="tab" aria-selected="false">05 · Gemini &amp; APK</button>
         </div>
       </div>
     </section>
 
-    <!-- 05 · Snapa Control-Inspired Interactive Mobile Showcase (Numbered 01–03 Pills + Device) -->
-    <section class="control-screens-section" id="screens">
-      <div class="control-shell">
-        <div class="control-header reveal">
-          <div class="ivory-kicker">04 · NATIVE MOBILE CRAFT</div>
-          <h2 class="control-title">Control the workspace from your pocket.</h2>
-          <p class="control-lead">Sixteen fluid screens built natively in TypeScript &amp; React Native — tap a module pill or scroll through the Android suite.</p>
-        </div>
-
-        <div class="control-stage-grid">
-          <div class="control-copy-left">
-            <div class="control-step-card is-active" data-screen-card="0">
-              <span class="step-badge">01 · MESSAGING + VOICE CALLS</span>
-              <h3>WhatsApp-style Voice Bar inside Team Chat</h3>
-              <p>Reply to threads, attach documents &amp; photos, react with haptics, and join live two-way audio rooms right from the chat header.</p>
-              <div class="control-line"><span class="control-line-fill"></span></div>
-            </div>
-            <div class="control-step-card" data-screen-card="1">
-              <span class="step-badge">02 · INFINITE CANVAS</span>
-              <h3>Pinch-Zoom SVG Whiteboard</h3>
-              <p>Draw smoothly with pen, highlighter, shapes, sticky notes &amp; arrows synced stroke-by-stroke across web laptops and Android phones.</p>
-              <div class="control-line"><span class="control-line-fill"></span></div>
-            </div>
-            <div class="control-step-card" data-screen-card="2">
-              <span class="step-badge">03 · ROOM INTELLIGENCE</span>
-              <h3>Gemini AI with Streaming SSE</h3>
-              <p>Summarize active room discussions, extract pending tasks, and copy formatted answers in one tap with zero raw LaTeX tokens.</p>
-              <div class="control-line"><span class="control-line-fill"></span></div>
-            </div>
-          </div>
-
-          <div class="control-device-col">
-            <div class="phone-bezel reveal" data-cursor="Native Android">
-              <div class="phone-notch" aria-hidden="true"></div>
-              <div class="phone-screen-stack">
-                <img class="phone-screen-img is-active" data-screen-idx="0" src="/media/app-chat.jpg" alt="SecureSphere Android Team Chat Screen" loading="lazy" />
-                <img class="phone-screen-img" data-screen-idx="1" src="/media/app-whiteboard.jpg" alt="SecureSphere Android Whiteboard Screen" loading="lazy" />
-                <img class="phone-screen-img" data-screen-idx="2" src="/media/app-gemini.jpg" alt="SecureSphere Android Gemini AI Screen" loading="lazy" />
-              </div>
-            </div>
-
-            <div class="control-pills-bar" role="tablist" aria-label="Select mobile app screen">
-              <button class="control-pill is-active" type="button" data-screen-btn="0" role="tab" aria-selected="true">
-                <span class="pill-num">01</span>
-                <span class="pill-txt">Team Chat</span>
-              </button>
-              <button class="control-pill" type="button" data-screen-btn="1" role="tab" aria-selected="false">
-                <span class="pill-num">02</span>
-                <span class="pill-txt">Whiteboard</span>
-              </button>
-              <button class="control-pill" type="button" data-screen-btn="2" role="tab" aria-selected="false">
-                <span class="pill-num">03</span>
-                <span class="pill-txt">Gemini AI</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 · Midnight Obsidian Architecture Blueprint (#making) -->
-    <section class="making-section" id="making">
-      <div class="section-header-split reveal">
-        <div>
-          <div class="explorer-eyebrow">05 · SYSTEM ARCHITECTURE</div>
-          <h2 class="section-title">Everything engineered behind SecureSphere<span class="rainbow-caret" aria-hidden="true"></span></h2>
-        </div>
-        <p class="section-lead">
-          From real-time Socket.IO acknowledgments and SQLite WAL locks to ProGuard R8 WebRTC packaging and automated cloud deployments.
-        </p>
-      </div>
-
-      <div class="making-hero-stage reveal">
-        <div>
-          <div class="explorer-eyebrow">UNIFIED REAL-TIME CORE</div>
-          <h3>Single source of truth across Web, Android, Voice &amp; AI.</h3>
-          <p>
-            SecureSphere runs one Express 5 + Socket.IO + SQLite WAL core on Render HTTPS. Both browsers and the standalone Expo Android build verify against the exact same JWT crypto, collaborate on identical SVG world coordinates, and negotiate P2P WebRTC audio over Metered STUN + TURN servers.
-          </p>
-          <a class="pill pill-white" href="/" data-cursor="Try Live Web ↗">Explore Live Web Workspace ↗</a>
-        </div>
-
-        <div class="making-terminal" aria-label="SecureSphere architecture blueprint">
-          <div class="term-dots"><span></span><span></span><span></span></div>
-          <div><span class="tok-dim">$</span> <span class="tok-cyan">securesphere</span> inspect --architecture</div>
-          <div><span class="tok-green">✔</span> <span class="tok-amber">Backend Core</span>   Node.js · Express 5 · Socket.IO 4.8</div>
-          <div><span class="tok-green">✔</span> <span class="tok-amber">Persistence</span>    SQLite WAL (better-sqlite3) · Media FS</div>
-          <div><span class="tok-green">✔</span> <span class="tok-amber">Auth &amp; Crypto</span>  bcrypt (12 rounds) · JWT · Expo SecureStore</div>
-          <div><span class="tok-green">✔</span> <span class="tok-amber">Mobile App</span>     React Native 0.88 · Expo SDK 58 · TypeScript</div>
-          <div><span class="tok-green">✔</span> <span class="tok-amber">Motion &amp; GFX</span>   Reanimated 4 · SVG ViewBox · Gesture Handler</div>
-          <div><span class="tok-green">✔</span> <span class="tok-amber">Live Voice</span>     react-native-webrtc + Metered TURN Mesh</div>
-          <div><span class="tok-green">✔</span> <span class="tok-amber">Game Audio</span>     expo-audio + Synthesized PCM WAV SFX</div>
-          <div><span class="tok-green">✔</span> <span class="tok-amber">AI Pipeline</span>    @google/genai SSE · LaTeX-to-Unicode Engine</div>
-          <div><span class="tok-green">✔</span> <span class="tok-amber">CI &amp; Hosting</span>   GitHub &rarr; Render HTTPS · EAS Cloud · App Stores</div>
-        </div>
-      </div>
-
-      <div class="making-grid">
-        <div class="making-pillar reveal">
-          <span class="pillar-num">01 / BACKEND &amp; REAL-TIME SYNC</span>
-          <h3>Event-Driven Room Engine</h3>
-          <p>Express 5 and Socket.IO with isolated room runtimes, presence heartbeats, chat history, reactions, whiteboard undo stacks, and server-validated games.</p>
-          <div class="stack-tags">
-            <span class="stack-tag">Node.js</span>
-            <span class="stack-tag">Express 5</span>
-            <span class="stack-tag">Socket.IO</span>
-            <span class="stack-tag">SQLite WAL</span>
-          </div>
-        </div>
-
-        <div class="making-pillar reveal">
-          <span class="pillar-num">02 / NATIVE ANDROID ENGINEERING</span>
-          <h3>Standalone Expo + TypeScript App</h3>
-          <p>Built inside <code>mobile/</code> with 16 native Expo Router screens, strict Zod schemas, HTTPS production guards, hardware Keystore auth, and Reanimated motion.</p>
-          <div class="stack-tags">
-            <span class="stack-tag">Expo SDK 58</span>
-            <span class="stack-tag">React Native</span>
-            <span class="stack-tag">TypeScript</span>
-            <span class="stack-tag">SecureStore</span>
-          </div>
-        </div>
-
-        <div class="making-pillar reveal">
-          <span class="pillar-num">03 / TWO-WAY WEBRTC VOICE</span>
-          <h3>Global TURN Peer Audio Mesh</h3>
-          <p>Polite-peer glare recovery, ICE candidate queues, 12s stall watchdog, Bluetooth &amp; speakerphone routing, R8 ProGuard config plugin &amp; Metered TURN relays.</p>
-          <div class="stack-tags">
-            <span class="stack-tag">WebRTC</span>
-            <span class="stack-tag">Metered TURN</span>
-            <span class="stack-tag">STUN Mesh</span>
-            <span class="stack-tag">Android Audio</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07 · Powered By & Platform Ecosystem — Clean Logo-Only Infinite Slider -->
-    <section class="partners-section" id="partners">
+    <!-- 05 · Powered By — Clean Logo-Only Dual-Track Infinite Slider (18 Used Platforms, Zero Captions) -->
+    <section class="partners-section" id="partners" data-scene-idx="4" data-scene-label="05 · POWERED BY" data-scene-accent="29, 169, 192">
       <div class="partners-head reveal">
-        <div class="explorer-eyebrow">06 · POWERED BY</div>
+        <div class="explorer-eyebrow">04 · POWERED BY</div>
         <h2 class="section-title">Every website &amp; platform that powers SecureSphere<span class="rainbow-caret" aria-hidden="true"></span></h2>
       </div>
 
@@ -525,78 +434,23 @@
       </div>
     </section>
 
-    <!-- 08 · 4-Step Android Installation Flow -->
-    <section class="install-section" id="install">
-      <div class="section-header-split reveal">
-        <div>
-          <div class="explorer-eyebrow">07 · 15-SECOND SETUP</div>
-          <h2 class="section-title">Installed cleanly on any Android phone.</h2>
-        </div>
-        <p class="section-lead">Direct signed APK install — completely free forever with automatic over-the-air updates built in.</p>
-      </div>
-
-      <div class="install-grid">
-        <div class="install-step reveal">
-          <span class="install-num">01</span>
-          <h4>Download the APK</h4>
-          <p>Tap <strong>Download Android (.APK)</strong> to save the signed <code>SecureSphere v{{APP_VERSION}}</code> package.</p>
-        </div>
-        <div class="install-step reveal">
-          <span class="install-num">02</span>
-          <h4>Allow Source Once</h4>
-          <p>Open the downloaded APK and toggle <strong>Allow from this source</strong> once on Android settings.</p>
-        </div>
-        <div class="install-step reveal">
-          <span class="install-num">03</span>
-          <h4>Create or Enter a Room</h4>
-          <p>Launch SecureSphere, pick your display name, and create a private room or join by code.</p>
-        </div>
-        <div class="install-step reveal">
-          <span class="install-num">04</span>
-          <h4>Auto OTA Updates</h4>
-          <p>Built-in EAS Update keeps screens, fixes &amp; voice capabilities synced automatically on launch.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 09 · Midnight Particle Download CTA Stage -->
-    <section class="download-cta-wrap">
-      <div class="download-cta-stage reveal" id="downloadStage">
-        <canvas class="download-particles-canvas" id="downloadParticles" aria-hidden="true"></canvas>
-        <div class="download-cta-inner">
-          <span class="download-cta-eyebrow">AVAILABLE AT $0 · BUILD v{{APP_VERSION}}</span>
-          <h2 class="download-cta-title">Launch your room now<span class="rainbow-caret" aria-hidden="true"></span></h2>
-          <p class="download-cta-sub">
-            Talk clearly across networks, sketch on an infinite whiteboard, roll 3D Ludo dice, and ask Gemini — all inside one room.
-          </p>
-          <div class="hero-cta-row">
-            <a class="pill pill-white pill-lg" href="{{APK_URL}}" {{APK_ATTRS}} data-cursor="↓ SecureSphere.apk">
-              &#11015; Download Android APK (v{{APP_VERSION}})
-            </a>
-            <a class="pill pill-glass pill-lg" href="/" data-cursor="Launch Web ↗">
-              Launch Web App ↗
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10 · Meet the Creator (Snapa Editorial Polaroid & Contrast Section + Social Links) -->
+    <!-- 06 · Meet the Creator (Handwriting Signature Only — No Photo — + 3D Social Cards) -->
     <div class="flourish" data-flourish aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path class="fl-fill" d=""/><path class="fl-edge" d=""/></svg></div>
-    <section class="creator-section" id="creator">
+    <section class="creator-section" id="creator" data-scene-idx="5" data-scene-label="06 · CREATOR" data-scene-accent="255, 107, 95">
       <div class="creator-shell">
-        <div class="creator-kicker reveal">08 · MEET THE CREATOR</div>
+        <div class="creator-kicker reveal">05 · MEET THE CREATOR</div>
 
         <div class="creator-grid">
           <div class="creator-portrait-wrap reveal" data-cursor="Rupayan Chattaraj">
-            <div class="creator-signature-stage">
+            <div class="creator-signature-stage tilt-3d-card">
+              <span class="top-specular-line"></span>
               <span class="creator-signature-hand">Rupayan Chattaraj</span>
               <svg class="creator-signature-flourish" viewBox="0 0 320 22" fill="none" aria-hidden="true">
                 <path d="M6 15 C 95 4, 210 2, 314 12" stroke="url(#sigGrad)" stroke-width="2.6" stroke-linecap="round" />
                 <defs>
                   <linearGradient id="sigGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stop-color="#de2900" stop-opacity="0.9" />
-                    <stop offset="60%" stop-color="#fbbf24" stop-opacity="0.7" />
+                    <stop offset="55%" stop-color="#00e5ff" stop-opacity="0.8" />
                     <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1" />
                   </linearGradient>
                 </defs>
@@ -612,7 +466,8 @@
             </p>
 
             <div class="creator-links-grid">
-              <a class="creator-link-card" href="https://www.linkedin.com/in/rupayanchattaraj/" target="_blank" rel="noopener noreferrer" data-cursor="LinkedIn ↗">
+              <a class="creator-link-card tilt-3d-card" href="https://www.linkedin.com/in/rupayanchattaraj/" target="_blank" rel="noopener noreferrer" data-cursor="LinkedIn ↗">
+                <span class="top-specular-line"></span>
                 <span class="creator-link-icon is-linkedin" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                 </span>
@@ -623,7 +478,8 @@
                 <span class="creator-link-arrow" aria-hidden="true">&nearr;</span>
               </a>
 
-              <a class="creator-link-card" href="https://portfolio-3gvr.onrender.com/" target="_blank" rel="noopener noreferrer" data-cursor="Portfolio ↗">
+              <a class="creator-link-card tilt-3d-card" href="https://portfolio-3gvr.onrender.com/" target="_blank" rel="noopener noreferrer" data-cursor="Portfolio ↗">
+                <span class="top-specular-line"></span>
                 <span class="creator-link-icon is-portfolio" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14 14 0 0 1 0 19 14 14 0 0 1 0-19Z"/></svg>
                 </span>
@@ -634,7 +490,8 @@
                 <span class="creator-link-arrow" aria-hidden="true">&nearr;</span>
               </a>
 
-              <a class="creator-link-card" href="https://x.com/rupayan_01" target="_blank" rel="noopener noreferrer" data-cursor="X Profile ↗">
+              <a class="creator-link-card tilt-3d-card" href="https://x.com/rupayan_01" target="_blank" rel="noopener noreferrer" data-cursor="X Profile ↗">
+                <span class="top-specular-line"></span>
                 <span class="creator-link-icon is-x" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>
                 </span>
@@ -651,8 +508,8 @@
     </section>
   </main>
 
-  <!-- 11 · Contact Footer (Accent-style: white-to-red radial, giant serif marquee, tilted oval CTAs) -->
-    <div class="flourish is-footer" data-flourish aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path class="fl-fill" d=""/><path class="fl-edge" d=""/></svg></div>
+  <!-- 07 · Contact Footer (Accent-style: dark-to-red radial, giant serif marquee, tilted oval CTAs) -->
+  <div class="flourish is-footer" data-flourish aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path class="fl-fill" d=""/><path class="fl-edge" d=""/></svg></div>
   <footer class="site-footer" id="contact">
     <div class="fx-contact">
       <div class="fx-marquee" aria-hidden="true">
@@ -664,13 +521,15 @@
     </div>
 
     <div class="fx-brand-marquee" aria-hidden="true">
-      <div class="fx-track fx-track-slow"><span class="fm-brand"><img src="/securesphere-icon.png" alt="" />SecureSphere</span><span class="fm-tag">Private rooms that feel instant</span><span class="fm-brand"><img src="/securesphere-icon.png" alt="" />SecureSphere</span><span class="fm-tag">Private rooms that feel instant</span><span class="fm-brand"><img src="/securesphere-icon.png" alt="" />SecureSphere</span><span class="fm-tag">Private rooms that feel instant</span><span class="fm-brand"><img src="/securesphere-icon.png" alt="" />SecureSphere</span><span class="fm-tag">Private rooms that feel instant</span><span class="fm-brand"><img src="/securesphere-icon.png" alt="" />SecureSphere</span><span class="fm-tag">Private rooms that feel instant</span><span class="fm-brand"><img src="/securesphere-icon.png" alt="" />SecureSphere</span><span class="fm-tag">Private rooms that feel instant</span></div>
+      <div class="fx-track fx-track-slow"><span class="fm-brand"><img src="/securesphere-icon.png" alt="" />SecureSphere</span><span class="fm-tag">Private 3D rooms that feel instant</span><span class="fm-brand"><img src="/securesphere-icon.png" alt="" />SecureSphere</span><span class="fm-tag">Private 3D rooms that feel instant</span><span class="fm-brand"><img src="/securesphere-icon.png" alt="" />SecureSphere</span><span class="fm-tag">Private 3D rooms that feel instant</span><span class="fm-brand"><img src="/securesphere-icon.png" alt="" />SecureSphere</span><span class="fm-tag">Private 3D rooms that feel instant</span><span class="fm-brand"><img src="/securesphere-icon.png" alt="" />SecureSphere</span><span class="fm-tag">Private 3D rooms that feel instant</span><span class="fm-brand"><img src="/securesphere-icon.png" alt="" />SecureSphere</span><span class="fm-tag">Private 3D rooms that feel instant</span></div>
     </div>
 
     <nav class="fx-links" aria-label="Footer">
       <a href="{{APK_URL}}" {{APK_ATTRS}}>Download APK v{{APP_VERSION}}</a>
       <a href="/">Web app</a>
+      <a href="#orbit">3D Showreel</a>
       <a href="#showcase">Showcase</a>
+      <a href="#features">3D Deck</a>
       <a href="#partners">Partners</a>
       <a href="https://portfolio-3gvr.onrender.com/" target="_blank" rel="noopener noreferrer">Portfolio</a>
       <a href="/privacy">Privacy</a>
@@ -681,6 +540,6 @@
 
   <!-- Lenis Smooth Inertial Scroll -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.8/dist/lenis.min.js"></script>
-  <script src="/download.js?v=14"></script>
+  <script src="/download.js?v=15"></script>
 </body>
 </html>
