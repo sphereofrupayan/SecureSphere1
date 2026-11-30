@@ -12,7 +12,8 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_APP_ENV": "development"
+        "EXPO_PUBLIC_APP_ENV": "development",
+        "EXPO_PUBLIC_API_URL": "https://securesphere-app.netlify.app"
       }
     },
     "preview": {
@@ -23,7 +24,7 @@
       },
       "env": {
         "EXPO_PUBLIC_APP_ENV": "preview",
-        "EXPO_PUBLIC_API_URL": "https://securesphere-mvaf.onrender.com",
+        "EXPO_PUBLIC_API_URL": "https://securesphere-app.netlify.app",
         "EXPO_PUBLIC_API_TIMEOUT_MS": "45000"
       }
     },
@@ -36,7 +37,7 @@
       },
       "env": {
         "EXPO_PUBLIC_APP_ENV": "production",
-        "EXPO_PUBLIC_API_URL": "https://securesphere-mvaf.onrender.com",
+        "EXPO_PUBLIC_API_URL": "https://securesphere-app.netlify.app",
         "EXPO_PUBLIC_API_TIMEOUT_MS": "45000"
       }
     }

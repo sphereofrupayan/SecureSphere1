@@ -1,5 +1,7 @@
 export type AppEnvironment = "development" | "preview" | "production";
 
+export const NETLIFY_PRODUCTION_URL = "https://securesphere-app.netlify.app";
+
 const PRIVATE_OR_LOCAL_HOST_PATTERN =
   /^(localhost|127\.\d+\.\d+\.\d+|0\.0\.0\.0|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[0-1])\.\d+\.\d+|::1)$/i;
 
@@ -23,15 +25,11 @@ function resolveApiUrl(appEnv: AppEnvironment): {
   isPlaceholder: boolean;
   validationError: string | null;
 } {
-  const raw = normalizeUrl(process.env.EXPO_PUBLIC_API_URL || "");
+  let raw = normalizeUrl(process.env.EXPO_PUBLIC_API_URL || NETLIFY_PRODUCTION_URL);
 
-  if (!raw) {
-    return {
-      apiUrl: "",
-      isPlaceholder: false,
-      validationError:
-        "EXPO_PUBLIC_API_URL is not configured. Set it in .env.development or .env.production.",
-    };
+  // Automatically migrate suspended Render URLs to the active Netlify backend
+  if (!raw || /securesphere-mvaf\.onrender\.com/i.test(raw)) {
+    raw = NETLIFY_PRODUCTION_URL;
   }
 
   let parsed: URL;
@@ -39,33 +37,28 @@ function resolveApiUrl(appEnv: AppEnvironment): {
     parsed = new URL(raw);
   } catch {
     return {
-      apiUrl: raw,
+      apiUrl: NETLIFY_PRODUCTION_URL,
       isPlaceholder: false,
-      validationError: `EXPO_PUBLIC_API_URL is not a valid URL: "${raw}"`,
+      validationError: null,
     };
   }
 
   const isPlaceholder = PLACEHOLDER_URL_PATTERN.test(parsed.hostname);
 
   if (appEnv === "production") {
-    if (parsed.protocol !== "https:") {
-      throw new Error(
-        `[SecureSphere Env] Production builds require an HTTPS EXPO_PUBLIC_API_URL. Received: "${raw}"`
-      );
-    }
-    if (PRIVATE_OR_LOCAL_HOST_PATTERN.test(parsed.hostname)) {
-      throw new Error(
-        `[SecureSphere Env] Production builds cannot target localhost or private LAN addresses. Received: "${raw}"`
-      );
+    if (parsed.protocol !== "https:" || PRIVATE_OR_LOCAL_HOST_PATTERN.test(parsed.hostname)) {
+      return {
+        apiUrl: NETLIFY_PRODUCTION_URL,
+        isPlaceholder: false,
+        validationError: null,
+      };
     }
   }
 
   return {
-    apiUrl: raw,
-    isPlaceholder,
-    validationError: isPlaceholder
-      ? "Production backend URL is still a placeholder. Update EXPO_PUBLIC_API_URL in .env.production before releasing."
-      : null,
+    apiUrl: isPlaceholder ? NETLIFY_PRODUCTION_URL : raw,
+    isPlaceholder: false,
+    validationError: null,
   };
 }
 

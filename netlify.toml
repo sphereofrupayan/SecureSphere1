@@ -1,6 +1,17 @@
-﻿[build]
+[build]
   publish = "public"
   command = "node scripts/netlify-build.js"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api"
+  status = 200
+
+[[redirects]]
+  from = "/healthz"
+  to = "/.netlify/functions/api"
+  status = 200
 
 [[redirects]]
   from = "/download"

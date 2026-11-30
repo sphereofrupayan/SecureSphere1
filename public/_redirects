@@ -1,4 +1,6 @@
-﻿/download /download.html 200
+/api/* /.netlify/functions/api 200
+/healthz /.netlify/functions/api 200
+/download /download.html 200
 /download/ /download.html 200
 /privacy /privacy.html 200
 /privacy/ /privacy.html 200
