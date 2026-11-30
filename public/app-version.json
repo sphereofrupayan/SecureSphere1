@@ -1,7 +1,7 @@
 {
   "version": "1.0.2",
   "versionCode": 4,
-  "apkUrl": "https://expo.dev/artifacts/eas/3zD7SddaRqqlJ6URfa6mIa7Ob51FHOC29TcPFPrjcFk.apk",
+  "apkUrl": "https://expo.dev/artifacts/eas/OJN3vbmhNizSNL5iy70LDfmdgBm-u0jLqmAkA_B3oWE.apk",
   "downloadPageUrl": "https://securesphere-app.netlify.app/download",
   "releaseNotes": "Native Android WebRTC voice with global Metered TURN relay, WhatsApp-style call bar & automatic in-app update installer."
 }

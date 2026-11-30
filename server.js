@@ -300,7 +300,7 @@ app.get("/api/app-version", (_req, res) => {
     versionCode: 4,
     apkUrl:
       process.env.ANDROID_APK_URL ||
-      "https://expo.dev/artifacts/eas/3zD7SddaRqqlJ6URfa6mIa7Ob51FHOC29TcPFPrjcFk.apk",
+      "https://expo.dev/artifacts/eas/OJN3vbmhNizSNL5iy70LDfmdgBm-u0jLqmAkA_B3oWE.apk",
     downloadPageUrl: "https://securesphere-app.netlify.app/download",
     releaseNotes:
       "Native Android WebRTC voice with global Metered TURN relay, WhatsApp-style call bar & automatic in-app update installer.",
@@ -355,7 +355,7 @@ app.get("/privacy", (_req, res) => {
 const APP_RELEASE_VERSION = String(process.env.APP_VERSION || "1.0.2").trim();
 const DEFAULT_ANDROID_APK_URL =
   process.env.ANDROID_APK_URL ||
-  "https://expo.dev/artifacts/eas/3zD7SddaRqqlJ6URfa6mIa7Ob51FHOC29TcPFPrjcFk.apk";
+  "https://expo.dev/artifacts/eas/OJN3vbmhNizSNL5iy70LDfmdgBm-u0jLqmAkA_B3oWE.apk";
 
 app.get("/download", (_req, res) => {
   const apkUrl = String(process.env.ANDROID_APK_URL || DEFAULT_ANDROID_APK_URL).trim();

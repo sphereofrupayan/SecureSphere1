@@ -5,7 +5,7 @@ const https = require("https");
 const STATE_FILE = "/tmp/securesphere-netlify-state.json";
 const SECRET = process.env.JWT_SECRET || "securesphere-netlify-secret-key-2026";
 const DEFAULT_APK_URL =
-  "https://expo.dev/artifacts/eas/3zD7SddaRqqlJ6URfa6mIa7Ob51FHOC29TcPFPrjcFk.apk";
+  "https://expo.dev/artifacts/eas/OJN3vbmhNizSNL5iy70LDfmdgBm-u0jLqmAkA_B3oWE.apk";
 
 function createInitialRoom(roomId, name, owner = "rupayan") {
   const now = Date.now();

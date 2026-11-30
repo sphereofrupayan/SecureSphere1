@@ -1,4 +1,4 @@
-﻿const fs = require('fs');
+const fs = require('fs');
 const path = require('path');
 
 const pub = path.join(process.cwd(), 'public');
@@ -7,7 +7,7 @@ if (fs.existsSync(dlPath)) {
   let html = fs.readFileSync(dlPath, 'utf8');
   html = html
     .replace(/\{\{APP_VERSION\}\}/g, '1.0.2')
-    .replace(/\{\{APK_URL\}\}/g, 'https://expo.dev/artifacts/eas/3zD7SddaRqqlJ6URfa6mIa7Ob51FHOC29TcPFPrjcFk.apk')
+    .replace(/\{\{APK_URL\}\}/g, 'https://expo.dev/artifacts/eas/OJN3vbmhNizSNL5iy70LDfmdgBm-u0jLqmAkA_B3oWE.apk')
     .replace(/\{\{APK_ATTRS\}\}/g, 'target="_blank" rel="noopener noreferrer"');
   fs.writeFileSync(dlPath, html, 'utf8');
   console.log('NETLIFY_BUILD: Processed public/download.html');

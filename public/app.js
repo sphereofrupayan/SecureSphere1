@@ -2127,20 +2127,230 @@ function appendChatMessage(message) {
   list.scrollTop = list.scrollHeight;
 }
 
-/* ── Socket.IO Connection & Real-Time Events ──────────────── */
+/* ── Socket.IO / Netlify Serverless Real-Time Bridge ──────── */
+function createServerlessWebSocket({ token: authToken, roomId: initialRoomId }) {
+  const listeners = new Map();
+  let currentRoom = String(initialRoomId || "MAIN").toUpperCase();
+  let pollTimer = null;
+  let polling = false;
+  let lastChatCount = -1;
+  let lastElementCount = -1;
+  let lastVoiceHash = "";
+  let lastGamesHash = "";
+
+  const client = {
+    id: `ss_web_${Math.random().toString(36).slice(2, 10)}_${Date.now().toString(36)}`,
+    connected: false,
+    on(event, fn) {
+      if (!listeners.has(event)) listeners.set(event, new Set());
+      listeners.get(event).add(fn);
+      return client;
+    },
+    off(event, fn) {
+      if (!fn) listeners.delete(event);
+      else listeners.get(event)?.delete(fn);
+      return client;
+    },
+    removeAllListeners(event) {
+      if (event) listeners.delete(event);
+      else listeners.clear();
+      return client;
+    },
+    trigger(event, ...args) {
+      const set = listeners.get(event);
+      if (!set) return;
+      set.forEach(fn => {
+        try {
+          fn(...args);
+        } catch (_err) {
+          // ignore handler errors
+        }
+      });
+    },
+    async emit(event, payload, ack) {
+      let dataPayload = payload;
+      let ackFn = ack;
+      if (typeof payload === "function") {
+        ackFn = payload;
+        dataPayload = {};
+      }
+      if (event === "joinRoom" && dataPayload?.roomId) {
+        currentRoom = String(dataPayload.roomId).toUpperCase();
+      }
+      try {
+        const res = await fetch("/api/realtime", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(authToken ? { Authorization: `Bearer ${authToken}` } : {})
+          },
+          body: JSON.stringify({
+            action: event,
+            roomId: currentRoom,
+            socketId: client.id,
+            payload: dataPayload || {}
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          if (typeof ackFn === "function") ackFn({ ok: false, error: data?.error || `HTTP ${res.status}` });
+          return;
+        }
+        applySnapshot(data, event === "joinRoom");
+        if (typeof ackFn === "function") {
+          if (data?.ack) ackFn(data.ack);
+          else if (event === "joinRoom" && data?.room) {
+            ackFn({
+              ok: true,
+              roomId: data.room.roomId,
+              roomName: data.room.roomName,
+              owner: data.room.owner,
+              isOwner: data.room.isOwner,
+              allowMemberPluginToggle: data.room.allowMemberPluginToggle,
+              whiteboardMemberDraw: data.room.whiteboardMemberDraw,
+              plugins: data.room.plugins,
+              members: data.room.members,
+              onlineCount: data.room.onlineCount
+            });
+          } else {
+            ackFn({ ok: true });
+          }
+        }
+      } catch (err) {
+        if (typeof ackFn === "function") ackFn({ ok: false, error: err?.message || "Network error" });
+      }
+    },
+    disconnect() {
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+      client.connected = false;
+      client.trigger("disconnect", "io client disconnect");
+    }
+  };
+
+  function applySnapshot(data, forceFull) {
+    if (!data?.ok) return;
+    if (!client.connected) {
+      client.connected = true;
+      client.trigger("connect");
+    }
+    const r = data.room;
+    if (r) {
+      currentRoom = r.roomId || currentRoom;
+      client.trigger("state", {
+        roomId: r.roomId,
+        roomName: r.roomName,
+        owner: r.owner,
+        isOwner: r.isOwner,
+        allowMemberPluginToggle: r.allowMemberPluginToggle,
+        whiteboardMemberDraw: r.whiteboardMemberDraw,
+        videoId: r.videoId,
+        title: r.title,
+        isPlaying: r.isPlaying,
+        currentTime: r.currentTime,
+        updatedAt: r.updatedAt,
+        roomOpenedAt: r.roomOpenedAt,
+        queue: r.queue || [],
+        plugins: r.plugins || { youtube: false, games: true }
+      });
+      client.trigger("presence", {
+        roomId: r.roomId,
+        count: r.onlineCount,
+        owner: r.owner,
+        members: r.members || []
+      });
+      client.trigger("roomStatus", {
+        roomId: r.roomId,
+        roomName: r.roomName,
+        roomOpenedAt: r.roomOpenedAt
+      });
+    }
+    if (Array.isArray(data.chatHistory)) {
+      if (forceFull || data.chatHistory.length !== lastChatCount) {
+        lastChatCount = data.chatHistory.length;
+        client.trigger("chatHistory", data.chatHistory);
+      }
+    }
+    if (data.whiteboardState && Array.isArray(data.whiteboardState.elements)) {
+      if (forceFull || data.whiteboardState.elements.length !== lastElementCount) {
+        lastElementCount = data.whiteboardState.elements.length;
+        client.trigger("whiteboardState", data.whiteboardState);
+      }
+    }
+    if (data.voiceState) {
+      const vh = JSON.stringify(data.voiceState.channels || []);
+      if (forceFull || vh !== lastVoiceHash) {
+        lastVoiceHash = vh;
+        client.trigger("voice:state", data.voiceState);
+      }
+    }
+    if (Array.isArray(data.signals) && data.signals.length > 0) {
+      data.signals.forEach(sig => client.trigger("voice:signal", sig));
+    }
+    if (data.gamesState) {
+      const gh = JSON.stringify(data.gamesState);
+      if (forceFull || gh !== lastGamesHash) {
+        lastGamesHash = gh;
+        client.trigger("games:state", data.gamesState);
+      }
+    }
+  }
+
+  async function pollOnce(isInitial) {
+    if (polling) return;
+    polling = true;
+    try {
+      const res = await fetch("/api/realtime", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(authToken ? { Authorization: `Bearer ${authToken}` } : {})
+        },
+        body: JSON.stringify({
+          action: isInitial ? "joinRoom" : "sync",
+          roomId: currentRoom,
+          socketId: client.id,
+          payload: { roomId: currentRoom }
+        })
+      });
+      const data = await res.json();
+      if (res.ok && data?.ok) {
+        applySnapshot(data, isInitial);
+      }
+    } catch (_err) {
+      // keep polling
+    } finally {
+      polling = false;
+    }
+  }
+
+  setTimeout(() => {
+    pollOnce(true);
+    pollTimer = setInterval(() => pollOnce(false), 2600);
+  }, 20);
+
+  return client;
+}
+
 function connectSocket() {
   if (socket) {
     socket.disconnect();
     socket = null;
   }
-  socket = io({
-    auth: { token, roomId: activeRoomId },
-    transports: ["websocket", "polling"],
-    reconnection: true,
-    reconnectionAttempts: Infinity,
-    reconnectionDelay: 250,
-    reconnectionDelayMax: 1500
-  });
+  if (typeof io === "function") {
+    socket = io({
+      auth: { token, roomId: activeRoomId },
+      transports: ["websocket", "polling"],
+      reconnection: true,
+      reconnectionAttempts: Infinity,
+      reconnectionDelay: 250,
+      reconnectionDelayMax: 1500
+    });
+  } else {
+    socket = createServerlessWebSocket({ token, roomId: activeRoomId });
+  }
 
   socket.on("connect", () => {
     if ($("status")) $("status").textContent = `Connected · Room ${activeRoomId}`;
