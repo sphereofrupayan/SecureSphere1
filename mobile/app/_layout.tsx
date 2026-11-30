@@ -9,6 +9,7 @@ import { AuthProvider } from "@/context/AuthContext";
 import { RoomProvider } from "@/context/RoomContext";
 import { useAuth } from "@/hooks/useAuth";
 import { useProtectedRoute } from "@/hooks/useProtectedRoute";
+import { runSilentStartupAutoUpdate } from "@/services/updates";
 import { colors } from "@/theme";
 
 void SplashScreen.preventAutoHideAsync();
@@ -20,6 +21,7 @@ function RootNavigationGate() {
   useEffect(() => {
     if (!isHydrating) {
       void SplashScreen.hideAsync();
+      void runSilentStartupAutoUpdate();
     }
   }, [isHydrating]);
 

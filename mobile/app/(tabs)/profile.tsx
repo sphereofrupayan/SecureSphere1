@@ -12,7 +12,11 @@ import {
 import { ENV } from "@/constants/env";
 import { useAuth } from "@/hooks/useAuth";
 import { useRoom } from "@/hooks/useRoom";
-import { checkForOtaUpdateSafely, getUpdateStatusInfo } from "@/services/updates";
+import {
+  checkForOtaUpdateSafely,
+  getUpdateStatusInfo,
+  type UpdateProgressEvent,
+} from "@/services/updates";
 import { colors, radii, spacing, typography } from "@/theme";
 import { getInitials } from "@/utils/format";
 import { confirmAction } from "@/utils/confirm";
@@ -24,6 +28,7 @@ export default function ProfileScreen() {
 
   const [signingOut, setSigningOut] = useState(false);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [updateProgress, setUpdateProgress] = useState<UpdateProgressEvent | null>(null);
   const [updateNotice, setUpdateNotice] = useState<{
     tone: "info" | "success" | "error";
     text: string;
@@ -34,8 +39,16 @@ export default function ProfileScreen() {
   const handleCheckUpdates = async () => {
     setCheckingUpdate(true);
     setUpdateNotice(null);
+    setUpdateProgress({
+      stage: "checking",
+      progress: 0.08,
+      label: "Checking for updates...",
+    });
     try {
-      const result = await checkForOtaUpdateSafely();
+      const result = await checkForOtaUpdateSafely({
+        autoInstallApkOnTap: true,
+        onProgress: event => setUpdateProgress(event),
+      });
       setUpdateNotice({
         tone:
           result.status === "error"
@@ -47,6 +60,7 @@ export default function ProfileScreen() {
       });
     } finally {
       setCheckingUpdate(false);
+      setUpdateProgress(null);
     }
   };
 
@@ -144,12 +158,35 @@ export default function ProfileScreen() {
       </Card>
 
       <Card style={styles.cardGap}>
-        <Text style={styles.sectionHeading}>App Updates (EAS Update)</Text>
+        <Text style={styles.sectionHeading}>App Updates (Auto-Installer)</Text>
         <View style={styles.infoList}>
           <InfoRow label="Package ID" value="com.rupayan.securesphere" />
-          <InfoRow label="Runtime Version" value={updateInfo.runtimeVersion} />
-          <InfoRow label="Update Channel" value={updateInfo.channel} />
+          <InfoRow label="Runtime Version" value={`v${updateInfo.runtimeVersion} (Build ${updateInfo.versionCode})`} />
+          <InfoRow label="Update Mode" value="Automatic OTA & Native APK Installer" />
         </View>
+
+        {checkingUpdate && updateProgress ? (
+          <View style={styles.progressBox}>
+            <View style={styles.progressHeader}>
+              <Text style={styles.progressLabel} numberOfLines={1}>
+                {updateProgress.label}
+              </Text>
+              <Text style={styles.progressPct}>
+                {Math.round(updateProgress.progress * 100)}%
+              </Text>
+            </View>
+            <View style={styles.progressTrack}>
+              <View
+                style={[
+                  styles.progressFill,
+                  {
+                    width: `${Math.max(6, Math.min(100, Math.round(updateProgress.progress * 100)))}%`,
+                  },
+                ]}
+              />
+            </View>
+          </View>
+        ) : null}
 
         {updateNotice ? (
           <View style={styles.updateBanner}>
@@ -163,7 +200,7 @@ export default function ProfileScreen() {
 
         <View style={styles.updateBtnWrap}>
           <Button
-            label="Check for Updates"
+            label={checkingUpdate && updateProgress ? updateProgress.label : "Check for Updates"}
             variant="secondary"
             loading={checkingUpdate}
             onPress={handleCheckUpdates}
@@ -326,6 +363,42 @@ const styles = StyleSheet.create({
   },
   updateBanner: {
     marginTop: spacing.md,
+  },
+  progressBox: {
+    marginTop: spacing.md,
+    padding: spacing.sm + 2,
+    borderRadius: radii.md,
+    backgroundColor: colors.surfacePressed,
+    borderWidth: 1,
+    borderColor: colors.border,
+    gap: 8,
+  },
+  progressHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: spacing.sm,
+  },
+  progressLabel: {
+    ...typography.caption,
+    color: colors.text,
+    flex: 1,
+  },
+  progressPct: {
+    ...typography.caption,
+    color: colors.primaryBright,
+    fontWeight: "700",
+  },
+  progressTrack: {
+    height: 6,
+    borderRadius: 999,
+    backgroundColor: colors.border,
+    overflow: "hidden",
+  },
+  progressFill: {
+    height: "100%",
+    borderRadius: 999,
+    backgroundColor: colors.primaryBright,
   },
   updateBtnWrap: {
     marginTop: spacing.md,

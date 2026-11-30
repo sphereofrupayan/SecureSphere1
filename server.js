@@ -294,6 +294,19 @@ app.get("/healthz", (_req, res) => {
   res.status(200).json({ ok: true, status: "healthy", uptime: Math.round(process.uptime()) });
 });
 
+app.get("/api/app-version", (_req, res) => {
+  res.status(200).json({
+    version: "1.0.2",
+    versionCode: 4,
+    apkUrl:
+      process.env.ANDROID_APK_URL ||
+      "https://expo.dev/artifacts/eas/3zD7SddaRqqlJ6URfa6mIa7Ob51FHOC29TcPFPrjcFk.apk",
+    downloadPageUrl: "https://securesphere-app.netlify.app/download",
+    releaseNotes:
+      "Native Android WebRTC voice with global Metered TURN relay, WhatsApp-style call bar & automatic in-app update installer.",
+  });
+});
+
 app.get("/privacy", (_req, res) => {
   res.type("html").send(`<!DOCTYPE html>
 <html lang="en">
